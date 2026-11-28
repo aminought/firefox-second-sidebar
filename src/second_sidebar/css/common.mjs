@@ -52,6 +52,29 @@ export const COMMON_CSS = `
       }
     }
 
+    @media (-moz-platform: linux) {
+      /* Firefox's built-in Dark theme uses the in-app palette on Linux. */
+      :root[theme-in-app][theme-effective-id="firefox-compact-dark@mozilla.org"]:not([lwtheme]) {
+        &:-moz-window-inactive {
+          /* The inactive toolbox color can be transparent. Paint it over
+             the active toolbox color to keep the panel surfaces opaque. */
+          --sb2-nova-dark-inactive-background: image(
+            var(--toolbox-background-color-inactive, transparent)
+          );
+          --sb2-nova-dark-inactive-text: var(--toolbox-text-color-inactive);
+        }
+
+        #sb2-main,
+        #sb2-box,
+        #sb2-box #sb2-toolbar {
+          background-color: var(--toolbox-background-color);
+          background-image: var(--sb2-nova-dark-inactive-background, none);
+          background-size: auto;
+          color: var(--sb2-nova-dark-inactive-text, var(--toolbox-text-color));
+        }
+      }
+    }
+
     @media (-moz-windows-mica) {
       /* Opposite window edges can sample slightly different Mica tones. Bias
          only Second Sidebar enough to compensate without flattening the effect. */
