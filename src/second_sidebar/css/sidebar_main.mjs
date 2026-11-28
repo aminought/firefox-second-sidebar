@@ -215,6 +215,17 @@ export const SIDEBAR_MAIN_CSS = `
       :root[sb2-nova-card-layout]:not([lwtheme]) & {
         background-color: var(--sb2-nova-sidebar-surface-color);
       }
+
+      @media (-moz-platform: linux) and (-moz-native-theme) {
+        :root[sb2-nova-card-layout]:not([lwtheme]) &,
+        :root:not([lwtheme]) &:not([overlay="true"]) {
+          color: var(--sb2-nova-linux-text-color);
+        }
+
+        :root:not([sb2-nova-card-layout], [lwtheme]) &:not([overlay="true"]) {
+          background-color: var(--sb2-nova-linux-surface-color);
+        }
+      }
     }
 
     /* Nova's selected tab is a filled surface with an accent border. Matching
@@ -241,6 +252,24 @@ export const SIDEBAR_MAIN_CSS = `
 
     #sb2-wrapper[position="right"] #sb2-main[overlay="true"] {
       background-position-x: 100%;
+    }
+
+    @media (-moz-platform: linux) {
+      :root:not([sb2-nova-card-layout]) #sb2-wrapper {
+        /* Connected Nova has no native #browser gap. Only in-flow launchers
+           need space between them and the adjacent panel or page. */
+        #sb2-main:not([overlay="true"]) {
+          --sb2-main-content-gap: var(--space-xsmall, 4px);
+        }
+
+        &[position="left"] #sb2-main:not([overlay="true"]) {
+          margin-right: var(--sb2-main-content-gap);
+        }
+
+        &[position="right"] #sb2-main:not([overlay="true"]) {
+          margin-left: var(--sb2-main-content-gap);
+        }
+      }
     }
 
     :root[sizemode="maximized"] {

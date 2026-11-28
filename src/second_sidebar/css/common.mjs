@@ -28,7 +28,28 @@ export const COMMON_CSS = `
     }
 
     :root[sb2-nova-card-layout]:not([lwtheme]) {
-      --sb2-nova-sidebar-surface-color: var(--toolbar-background-color);
+      --sb2-nova-sidebar-surface-color: var(
+        --sb2-nova-linux-surface-color,
+        var(--toolbar-background-color)
+      );
+    }
+
+    @media (-moz-platform: linux) and (-moz-native-theme) {
+      :root:not([lwtheme]) {
+        --sb2-nova-linux-surface-color: var(--toolbox-background-color, -moz-headerbar);
+        --sb2-nova-linux-text-color: var(--toolbox-text-color, -moz-headerbartext);
+
+        &:-moz-window-inactive {
+          --sb2-nova-linux-surface-color: var(
+            --toolbox-background-color-inactive,
+            -moz-headerbarinactive
+          );
+          --sb2-nova-linux-text-color: var(
+            --toolbox-text-color-inactive,
+            -moz-headerbarinactivetext
+          );
+        }
+      }
     }
 
     @media (-moz-windows-mica) {

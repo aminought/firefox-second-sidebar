@@ -135,7 +135,7 @@ export class SidebarMainController {
     }
     SidebarElements.sidebarMain.setProperty(
       marginProperty,
-      -collapseOffset + "px",
+      `calc(-${collapseOffset}px - var(--sb2-main-content-gap, 0px))`,
     );
     SidebarElements.sidebarCollapseButton.setOpen(false);
   }
@@ -143,8 +143,9 @@ export class SidebarMainController {
   uncollapse() {
     this.#clearCollapseTransitionEndListener();
     SidebarElements.sidebarMain.removeAttribute("sb2-collapsed");
-    SidebarElements.sidebarMain.setProperty("margin-right", "0px");
-    SidebarElements.sidebarMain.setProperty("margin-left", "0px");
+    SidebarElements.sidebarMain
+      .removeProperty("margin-right")
+      .removeProperty("margin-left");
     SidebarElements.sidebarCollapseButton.setOpen(true);
   }
 
