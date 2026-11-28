@@ -97,10 +97,12 @@ export class WebPanelPopupEdit extends Panel {
       tooltipText: "Reset shortcut",
     });
     this.hideToolbarToggle = new Toggle();
-    this.showToolbarOnHoverToggle = new Toggle().setAttribute(
-      "aria-label",
-      SHOW_TOOLBAR_ON_HOVER_LABEL,
-    );
+    this.showToolbarOnHoverToggle = new Toggle()
+      .setAttribute("aria-label", SHOW_TOOLBAR_ON_HOVER_LABEL)
+      .setAttribute(
+        "title",
+        "Applies to pinned panels with Hide toolbar enabled.",
+      );
     this.hideSoundIconToggle = new Toggle();
     this.hideNotificationBadgeToggle = new Toggle();
     this.periodicReloadMenuList = this.#createPeriodicReloadMenuList();
@@ -541,7 +543,6 @@ export class WebPanelPopupEdit extends Panel {
     });
     this.pinnedMenuList.addEventListener("command", () => {
       pinned(this.settings.uuid, this.pinnedMenuList.getValue() === "true");
-      this.#updateToolbarHoverToggle();
     });
     this.floatingAnchorMenuList.addEventListener("command", () => {
       anchor(this.settings.uuid, this.floatingAnchorMenuList.getValue());
@@ -584,7 +585,6 @@ export class WebPanelPopupEdit extends Panel {
     });
     this.hideToolbarToggle.addEventListener("toggle", () => {
       hideToolbar(this.settings.uuid, this.hideToolbarToggle.getPressed());
-      this.#updateToolbarHoverToggle();
     });
     this.showToolbarOnHoverToggle.addEventListener("toggle", () => {
       showToolbarOnHover(
@@ -715,7 +715,6 @@ export class WebPanelPopupEdit extends Panel {
     this.shortcutInput.setValue(settings.shortcut).removeAttribute("error");
     this.hideToolbarToggle.setPressed(settings.hideToolbar);
     this.showToolbarOnHoverToggle.setPressed(settings.showToolbarOnHover);
-    this.#updateToolbarHoverToggle();
     this.hideSoundIconToggle.setPressed(settings.hideSoundIcon);
     this.hideNotificationBadgeToggle.setPressed(settings.hideNotificationBadge);
     this.periodicReloadMenuList.setValue(settings.periodicReload);
@@ -752,14 +751,6 @@ export class WebPanelPopupEdit extends Panel {
     window.addEventListener("keydown", this.escapeOnKeyDown, true);
 
     return Panel.prototype.openPopup.call(this, webPanelController.button);
-  }
-
-  #updateToolbarHoverToggle() {
-    this.showToolbarOnHoverToggle.toggleAttribute(
-      "disabled",
-      this.pinnedMenuList.getValue() !== "true" ||
-        !this.hideToolbarToggle.getPressed(),
-    );
   }
 
   #requestClose() {
