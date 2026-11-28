@@ -46,11 +46,7 @@ export class SidebarDecorator {
 
   static #collapse() {
     if (SidebarControllers.sidebarController.autoHideSidebar) {
-      SidebarControllers.sidebarMainCollapser.collapse({
-        animate: false,
-        fullScreenAnimate: true,
-        delay: 100,
-      });
+      SidebarControllers.sidebarMainController.collapse();
     }
   }
 }

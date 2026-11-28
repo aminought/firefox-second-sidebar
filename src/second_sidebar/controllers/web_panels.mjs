@@ -585,9 +585,8 @@ export class WebPanelsController {
   loadSettingsAndState(webPanelsSettings, webPanelsState) {
     console.log("Loading web panels...");
 
-    // We need to display web panels window for a while to initialize it and
-    // load startup web panels
-    SidebarElements.sidebarBox.show();
+    // Keep the nested window laid out so its delayed startup can complete.
+    SidebarElements.sidebarBox.setAttribute("sb2-initializing", true);
     SidebarElements.webPanelsBrowser.init();
 
     SidebarElements.webPanelsBrowser.waitInitialization(() => {
@@ -613,8 +612,12 @@ export class WebPanelsController {
         );
         this.add(webPanelController);
       }
-      // Hide web panels window after initialization
-      SidebarElements.sidebarBox.hide();
+      SidebarElements.sidebarBox.hide().removeAttribute("sb2-initializing");
+
+      // Restored widgets can change the launcher width after its initial collapse.
+      if (SidebarElements.sidebarMain.hasAttribute("sb2-collapsed")) {
+        SidebarControllers.sidebarMainController.collapse();
+      }
     });
   }
 
