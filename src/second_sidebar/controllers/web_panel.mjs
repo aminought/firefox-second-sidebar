@@ -663,7 +663,7 @@ export class WebPanelController {
    * @returns {boolean}
    */
   canShowToolbarOnHover() {
-    return !this.pinned() || this.#settings.showToolbarOnHover;
+    return this.#settings.showToolbarOnHover;
   }
 
   /**

@@ -376,7 +376,10 @@ export class WebPanelsController {
           return;
         }
         webPanelController.setShowToolbarOnHover(showToolbarOnHover);
-        if (webPanelController.isActive() && webPanelController.pinned()) {
+        if (
+          webPanelController.isActive() &&
+          webPanelController.getHideToolbar()
+        ) {
           SidebarControllers.sidebarToolbarCollapser.updateVisibility(
             webPanelController,
           );

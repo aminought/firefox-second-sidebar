@@ -97,12 +97,10 @@ export class WebPanelPopupEdit extends Panel {
       tooltipText: "Reset shortcut",
     });
     this.hideToolbarToggle = new Toggle();
-    this.showToolbarOnHoverToggle = new Toggle()
-      .setAttribute("aria-label", SHOW_TOOLBAR_ON_HOVER_LABEL)
-      .setAttribute(
-        "title",
-        "Applies to pinned panels with Hide toolbar enabled.",
-      );
+    this.showToolbarOnHoverToggle = new Toggle().setAttribute(
+      "aria-label",
+      SHOW_TOOLBAR_ON_HOVER_LABEL,
+    );
     this.hideSoundIconToggle = new Toggle();
     this.hideNotificationBadgeToggle = new Toggle();
     this.periodicReloadMenuList = this.#createPeriodicReloadMenuList();
