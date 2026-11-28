@@ -582,7 +582,9 @@ export class WebPanelPopupEdit extends Panel {
       shortcut(this.settings.uuid, this.settings.shortcut);
     });
     this.hideToolbarToggle.addEventListener("toggle", () => {
-      hideToolbar(this.settings.uuid, this.hideToolbarToggle.getPressed());
+      const hidden = this.hideToolbarToggle.getPressed();
+      this.showToolbarOnHoverToggle.toggleAttribute("disabled", !hidden);
+      hideToolbar(this.settings.uuid, hidden);
     });
     this.showToolbarOnHoverToggle.addEventListener("toggle", () => {
       showToolbarOnHover(
@@ -712,7 +714,9 @@ export class WebPanelPopupEdit extends Panel {
     this.unloadOnCloseToggle.setPressed(settings.unloadOnClose);
     this.shortcutInput.setValue(settings.shortcut).removeAttribute("error");
     this.hideToolbarToggle.setPressed(settings.hideToolbar);
-    this.showToolbarOnHoverToggle.setPressed(settings.showToolbarOnHover);
+    this.showToolbarOnHoverToggle
+      .setPressed(settings.showToolbarOnHover)
+      .toggleAttribute("disabled", !settings.hideToolbar);
     this.hideSoundIconToggle.setPressed(settings.hideSoundIcon);
     this.hideNotificationBadgeToggle.setPressed(settings.hideNotificationBadge);
     this.periodicReloadMenuList.setValue(settings.periodicReload);
