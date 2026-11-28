@@ -31,6 +31,45 @@ export const COMMON_CSS = `
       --sb2-nova-sidebar-surface-color: var(--toolbar-background-color);
     }
 
+    @media (-moz-platform: linux) {
+      :root[lwtheme] #sb2-main:not([overlay="true"]) {
+        /* With horizontal tabs, #browser already uses the toolbar palette. */
+        background-color: transparent;
+        background-image: none;
+        color: inherit;
+
+        @media -moz-pref("sidebar.verticalTabs") {
+          background-color: var(
+            --toolbox-background-color,
+            var(--lwt-accent-color)
+          );
+
+          &:-moz-window-inactive {
+            /* Paint the inactive color over the opaque frame color. */
+            background-image: image(
+              var(
+                --toolbox-background-color-inactive,
+                var(--lwt-accent-color-inactive, transparent)
+              )
+            );
+          }
+        }
+      }
+
+      @media -moz-pref("sidebar.verticalTabs") {
+        /* Show the window background in its original coordinates. */
+        :root:is([theme-in-app][builtintheme], [lwtheme]):not(
+            [sb2-nova-card-layout],
+            [theme-image-in-toolbox]
+          )
+          #sb2-main:not([overlay="true"]) {
+          background-color: transparent;
+          background-image: none;
+          color: inherit;
+        }
+      }
+    }
+
     @media (-moz-windows-mica) {
       /* Opposite window edges can sample slightly different Mica tones. Bias
          only Second Sidebar enough to compensate without flattening the effect. */
