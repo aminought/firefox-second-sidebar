@@ -262,8 +262,9 @@ export class SidebarController {
       .toggleForwardButton(!canGoForward)
       .setPeriodicReloadPanelUUID(webPanelController.getUUID());
 
-    const hideToolbar = webPanelController.getHideToolbar();
-    hideToolbar ? this.collapseToolbar() : this.uncollapseToolbar();
+    SidebarControllers.sidebarToolbarCollapser.updateVisibility(
+      webPanelController,
+    );
   }
 
   /**

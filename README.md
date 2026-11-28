@@ -39,6 +39,7 @@ https://github.com/user-attachments/assets/cd79d644-ca2c-4a30-ae8e-c265f41768b6
   - Keyboard shortcut: `Set layout-independent shortcut to hide/show web panel`
   - CSS selector: `Enable` • `Set CSS selector`
   - Hide elements: `Hide toolbar` • `Hide sound icon` • `Hide notification badge`
+    - For pinned panels with `Hide toolbar` enabled, turn off `Show hidden toolbar on hover` to keep the toolbar hidden at the top edge.
 
 ### Widgets
 

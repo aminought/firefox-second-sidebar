@@ -356,11 +356,33 @@ export class WebPanelsController {
       const hideToolbar = event.detail.hideToolbar;
 
       const webPanelController = this.get(uuid);
+      if (!webPanelController) {
+        return;
+      }
       webPanelController.setHideToolbar(hideToolbar);
-      hideToolbar
-        ? SidebarControllers.sidebarController.collapseToolbar()
-        : SidebarControllers.sidebarController.uncollapseToolbar();
+      if (webPanelController.isActive()) {
+        SidebarControllers.sidebarToolbarCollapser.updateVisibility(
+          webPanelController,
+        );
+      }
     });
+
+    listenEvent(
+      WebPanelEvents.EDIT_WEB_PANEL_SHOW_TOOLBAR_ON_HOVER,
+      (event) => {
+        const { uuid, showToolbarOnHover } = event.detail;
+        const webPanelController = this.get(uuid);
+        if (!webPanelController) {
+          return;
+        }
+        webPanelController.setShowToolbarOnHover(showToolbarOnHover);
+        if (webPanelController.isActive() && webPanelController.pinned()) {
+          SidebarControllers.sidebarToolbarCollapser.updateVisibility(
+            webPanelController,
+          );
+        }
+      },
+    );
 
     listenEvent(WebPanelEvents.EDIT_WEB_PANEL_HIDE_SOUND_ICON, (event) => {
       const uuid = event.detail.uuid;

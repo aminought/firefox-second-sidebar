@@ -136,6 +136,12 @@ export class WebPanelEditController {
           hideToolbar,
         });
       },
+      showToolbarOnHover: (uuid, showToolbarOnHover) => {
+        sendEvents(WebPanelEvents.EDIT_WEB_PANEL_SHOW_TOOLBAR_ON_HOVER, {
+          uuid,
+          showToolbarOnHover,
+        });
+      },
       hideSoundIcon: (uuid, hideSoundIcon) => {
         sendEvents(WebPanelEvents.EDIT_WEB_PANEL_HIDE_SOUND_ICON, {
           uuid,

@@ -1,6 +1,7 @@
 import { BrowserElements } from "../browser_elements.mjs";
 import { SidebarControllers } from "../sidebar_controllers.mjs";
 import { SidebarElements } from "../sidebar_elements.mjs";
+import { WebPanelController } from "./web_panel.mjs"; // eslint-disable-line no-unused-vars
 import { XULElement } from "../xul/base/xul_element.mjs";
 
 export class SidebarToolbarCollapser {
@@ -24,6 +25,9 @@ export class SidebarToolbarCollapser {
       SidebarControllers.webPanelsController.getActive();
     if (!webPanelController || !webPanelController.getHideToolbar()) {
       SidebarControllers.sidebarController.uncollapseToolbar();
+      return;
+    }
+    if (!webPanelController.canShowToolbarOnHover()) {
       return;
     }
 
@@ -62,6 +66,21 @@ export class SidebarToolbarCollapser {
           this.hideToolbarTimer = null;
         }, hideDelay);
       }
+    }
+  }
+
+  /**
+   * @param {WebPanelController} webPanelController
+   */
+  updateVisibility(webPanelController) {
+    if (webPanelController.getHideToolbar()) {
+      if (!webPanelController.canShowToolbarOnHover()) {
+        this.clearTimers();
+      }
+      SidebarControllers.sidebarController.collapseToolbar();
+    } else {
+      this.clearTimers();
+      SidebarControllers.sidebarController.uncollapseToolbar();
     }
   }
 
