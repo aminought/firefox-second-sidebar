@@ -22,6 +22,7 @@ export class WebPanelSettings {
    * @param {boolean} params.loadOnStartup
    * @param {boolean} params.unloadOnClose
    * @param {boolean} params.hideToolbar
+   * @param {boolean} params.showToolbarOnHover
    * @param {string} params.userContextId
    * @param {number} params.periodicReload
    * @param {boolean} params.hideSoundIcon
@@ -51,6 +52,7 @@ export class WebPanelSettings {
       loadLastUrl = false,
       unloadOnClose = false,
       hideToolbar = false,
+      showToolbarOnHover = true,
       userContextId = ScriptSecurityManagerWrapper.DEFAULT_USER_CONTEXT_ID,
       periodicReload = 0,
       hideSoundIcon = false,
@@ -80,6 +82,7 @@ export class WebPanelSettings {
     this.loadLastUrl = loadLastUrl;
     this.unloadOnClose = unloadOnClose;
     this.hideToolbar = hideToolbar;
+    this.showToolbarOnHover = showToolbarOnHover;
     this.userContextId = userContextId;
     this.periodicReload = periodicReload;
     this.hideSoundIcon = hideSoundIcon;
@@ -118,6 +121,7 @@ export class WebPanelSettings {
         loadLastUrl: object.loadLastUrl,
         unloadOnClose: object.unloadOnClose,
         hideToolbar: object.hideToolbar,
+        showToolbarOnHover: object.showToolbarOnHover,
         userContextId: object.userContextId,
         periodicReload: object.periodicReload,
         hideSoundIcon: object.hideSoundIcon,
@@ -158,6 +162,7 @@ export class WebPanelSettings {
       loadLastUrl: this.loadLastUrl,
       unloadOnClose: this.unloadOnClose,
       hideToolbar: this.hideToolbar,
+      showToolbarOnHover: this.showToolbarOnHover,
       userContextId: this.userContextId,
       periodicReload: this.periodicReload,
       hideSoundIcon: this.hideSoundIcon,

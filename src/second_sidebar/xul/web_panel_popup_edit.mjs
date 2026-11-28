@@ -40,6 +40,7 @@ const ICONS = {
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
+const SHOW_TOOLBAR_ON_HOVER_LABEL = "Show hidden toolbar on hover";
 
 export class WebPanelPopupEdit extends Panel {
   constructor() {
@@ -96,6 +97,10 @@ export class WebPanelPopupEdit extends Panel {
       tooltipText: "Reset shortcut",
     });
     this.hideToolbarToggle = new Toggle();
+    this.showToolbarOnHoverToggle = new Toggle().setAttribute(
+      "aria-label",
+      SHOW_TOOLBAR_ON_HOVER_LABEL,
+    );
     this.hideSoundIconToggle = new Toggle();
     this.hideNotificationBadgeToggle = new Toggle();
     this.periodicReloadMenuList = this.#createPeriodicReloadMenuList();
@@ -385,6 +390,11 @@ export class WebPanelPopupEdit extends Panel {
           createPopupSet("Hide elements", [
             createPopupGroup("Hide toolbar", this.hideToolbarToggle),
             new ToolbarSeparator(),
+            createPopupGroup(
+              SHOW_TOOLBAR_ON_HOVER_LABEL,
+              this.showToolbarOnHoverToggle,
+            ),
+            new ToolbarSeparator(),
             createPopupGroup("Hide sound icon", this.hideSoundIconToggle),
             new ToolbarSeparator(),
             createPopupGroup(
@@ -422,6 +432,7 @@ export class WebPanelPopupEdit extends Panel {
    * @param {function(string, boolean):void} callbacks.unloadOnClose
    * @param {function(string, string):void} callbacks.shortcut
    * @param {function(string, boolean):void} callbacks.hideToolbar
+   * @param {function(string, boolean):void} callbacks.showToolbarOnHover
    * @param {function(string, boolean):void} callbacks.hideSoundIcon
    * @param {function(string, boolean):void} callbacks.hideNotificationBadge
    * @param {function(string, number):void} callbacks.periodicReload
@@ -450,6 +461,7 @@ export class WebPanelPopupEdit extends Panel {
     unloadOnClose,
     shortcut,
     hideToolbar,
+    showToolbarOnHover,
     hideSoundIcon,
     hideNotificationBadge,
     periodicReload,
@@ -477,6 +489,7 @@ export class WebPanelPopupEdit extends Panel {
     this.onUnloadOnCloseChange = unloadOnClose;
     this.onShortcutChange = shortcut;
     this.onHideToolbar = hideToolbar;
+    this.onShowToolbarOnHover = showToolbarOnHover;
     this.onHideSoundIcon = hideSoundIcon;
     this.onHideNotificationBadge = hideNotificationBadge;
     this.onPeriodicReload = periodicReload;
@@ -569,7 +582,15 @@ export class WebPanelPopupEdit extends Panel {
       shortcut(this.settings.uuid, this.settings.shortcut);
     });
     this.hideToolbarToggle.addEventListener("toggle", () => {
-      hideToolbar(this.settings.uuid, this.hideToolbarToggle.getPressed());
+      const hidden = this.hideToolbarToggle.getPressed();
+      this.showToolbarOnHoverToggle.toggleAttribute("disabled", !hidden);
+      hideToolbar(this.settings.uuid, hidden);
+    });
+    this.showToolbarOnHoverToggle.addEventListener("toggle", () => {
+      showToolbarOnHover(
+        this.settings.uuid,
+        this.showToolbarOnHoverToggle.getPressed(),
+      );
     });
     this.hideSoundIconToggle.addEventListener("toggle", () => {
       hideSoundIcon(this.settings.uuid, this.hideSoundIconToggle.getPressed());
@@ -693,6 +714,9 @@ export class WebPanelPopupEdit extends Panel {
     this.unloadOnCloseToggle.setPressed(settings.unloadOnClose);
     this.shortcutInput.setValue(settings.shortcut).removeAttribute("error");
     this.hideToolbarToggle.setPressed(settings.hideToolbar);
+    this.showToolbarOnHoverToggle
+      .setPressed(settings.showToolbarOnHover)
+      .toggleAttribute("disabled", !settings.hideToolbar);
     this.hideSoundIconToggle.setPressed(settings.hideSoundIcon);
     this.hideNotificationBadgeToggle.setPressed(settings.hideNotificationBadge);
     this.periodicReloadMenuList.setValue(settings.periodicReload);
@@ -958,6 +982,17 @@ export class WebPanelPopupEdit extends Panel {
     if (this.hideToolbarToggle.getPressed() !== this.settings.hideToolbar) {
       reverters.push(() =>
         this.onHideToolbar(this.settings.uuid, this.settings.hideToolbar),
+      );
+    }
+    if (
+      this.showToolbarOnHoverToggle.getPressed() !==
+      this.settings.showToolbarOnHover
+    ) {
+      reverters.push(() =>
+        this.onShowToolbarOnHover(
+          this.settings.uuid,
+          this.settings.showToolbarOnHover,
+        ),
       );
     }
     if (this.hideSoundIconToggle.getPressed() !== this.settings.hideSoundIcon) {

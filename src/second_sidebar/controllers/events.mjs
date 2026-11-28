@@ -14,6 +14,7 @@ export const WebPanelEvents = {
   EDIT_WEB_PANEL_LOAD_LAST_URL: "edit_web_panel_load_last_url",
   EDIT_WEB_PANEL_UNLOAD_ON_CLOSE: "edit_web_panel_unload_on_close",
   EDIT_WEB_PANEL_HIDE_TOOLBAR: "edit_web_panel_hide_toolbar",
+  EDIT_WEB_PANEL_SHOW_TOOLBAR_ON_HOVER: "edit_web_panel_show_toolbar_on_hover",
   EDIT_WEB_PANEL_HIDE_SOUND_ICON: "edit_web_panel_hide_sound_icon",
   EDIT_WEB_PANEL_HIDE_NOTIFICATION_BADGE:
     "edit_web_panel_hide_notification_badge",
