@@ -11,7 +11,7 @@ export const SIDEBAR_BOX_CSS = `
     }
   }
 
-  #browser:has(#sb2-box[pinned="false"]) {
+  #browser:has(#sb2-box:is([pinned="false"], [sb2-initializing])) {
     #sb2-box-area {
       position: absolute;
     }
@@ -38,6 +38,11 @@ export const SIDEBAR_BOX_CSS = `
     width: 400px;
     height: 100%;
     box-sizing: border-box;
+
+    &[sb2-initializing] {
+      /* Like inactive Firefox tabs, suppress paint and focus during startup. */
+      -moz-subtree-hidden-only-visually: 1;
+    }
 
     &[pinned="true"] {
       position: relative;
