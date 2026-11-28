@@ -72,6 +72,16 @@ export const COMMON_CSS = `
           background-size: auto;
           color: var(--sb2-nova-in-app-inactive-text, var(--toolbox-text-color));
         }
+
+        @media -moz-pref("sidebar.verticalTabs") {
+          /* Let the inline launcher show Firefox's body background in place.
+             With horizontal tabs, #browser paints its own background. */
+          &:not([sb2-nova-card-layout], [theme-image-in-toolbox])
+            #sb2-main:not([overlay="true"]) {
+            background-color: transparent;
+            background-image: none;
+          }
+        }
       }
     }
 
