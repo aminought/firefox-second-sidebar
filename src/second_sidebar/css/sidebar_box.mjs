@@ -202,19 +202,5 @@ export const SIDEBAR_BOX_CSS = `
       border-block-end: var(--border-width, 1px) solid
         var(--sidebar-border-color, var(--sb2-nova-border-color));
     }
-
-    @media (-moz-platform: linux) and (-moz-native-theme) {
-      :root:not([lwtheme]) #sb2-box {
-        color: var(--sb2-nova-linux-text-color);
-
-        #sb2-toolbar {
-          background-color: inherit;
-        }
-      }
-
-      :root:not([sb2-nova-card-layout], [lwtheme]) #sb2-box {
-        background-color: var(--sb2-nova-linux-surface-color);
-      }
-    }
   }
 `;

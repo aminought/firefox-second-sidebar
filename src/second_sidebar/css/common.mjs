@@ -28,59 +28,44 @@ export const COMMON_CSS = `
     }
 
     :root[sb2-nova-card-layout]:not([lwtheme]) {
-      --sb2-nova-sidebar-surface-color: var(
-        --sb2-nova-linux-surface-color,
-        var(--toolbar-background-color)
-      );
-    }
-
-    @media (-moz-platform: linux) and (-moz-native-theme) {
-      :root:not([lwtheme]) {
-        --sb2-nova-linux-surface-color: var(--toolbox-background-color, -moz-headerbar);
-        --sb2-nova-linux-text-color: var(--toolbox-text-color, -moz-headerbartext);
-
-        &:-moz-window-inactive {
-          --sb2-nova-linux-surface-color: var(
-            --toolbox-background-color-inactive,
-            -moz-headerbarinactive
-          );
-          --sb2-nova-linux-text-color: var(
-            --toolbox-text-color-inactive,
-            -moz-headerbarinactivetext
-          );
-        }
-      }
+      --sb2-nova-sidebar-surface-color: var(--toolbar-background-color);
     }
 
     @media (-moz-platform: linux) {
-      /* Firefox's built-in Light and Dark themes use the in-app palette on Linux. */
-      :root[theme-in-app][builtintheme]:not([lwtheme]) {
-        &:-moz-window-inactive {
-          /* The inactive toolbox color can be transparent. Paint it over
-             the active toolbox color to keep the panel surfaces opaque. */
-          --sb2-nova-in-app-inactive-background: image(
-            var(--toolbox-background-color-inactive, transparent)
-          );
-          --sb2-nova-in-app-inactive-text: var(--toolbox-text-color-inactive);
-        }
-
-        #sb2-main,
-        #sb2-box,
-        #sb2-box #sb2-toolbar {
-          background-color: var(--toolbox-background-color);
-          background-image: var(--sb2-nova-in-app-inactive-background, none);
-          background-size: auto;
-          color: var(--sb2-nova-in-app-inactive-text, var(--toolbox-text-color));
-        }
+      :root[lwtheme] #sb2-main:not([overlay="true"]) {
+        /* With horizontal tabs, #browser already uses the toolbar palette. */
+        background-color: transparent;
+        background-image: none;
+        color: inherit;
 
         @media -moz-pref("sidebar.verticalTabs") {
-          /* Let the inline launcher show Firefox's body background in place.
-             With horizontal tabs, #browser paints its own background. */
-          &:not([sb2-nova-card-layout], [theme-image-in-toolbox])
-            #sb2-main:not([overlay="true"]) {
-            background-color: transparent;
-            background-image: none;
+          background-color: var(
+            --toolbox-background-color,
+            var(--lwt-accent-color)
+          );
+
+          &:-moz-window-inactive {
+            /* Paint the inactive color over the opaque frame color. */
+            background-image: image(
+              var(
+                --toolbox-background-color-inactive,
+                var(--lwt-accent-color-inactive, transparent)
+              )
+            );
           }
+        }
+      }
+
+      @media -moz-pref("sidebar.verticalTabs") {
+        /* Show the window background in its original coordinates. */
+        :root:is([theme-in-app][builtintheme], [lwtheme]):not(
+            [sb2-nova-card-layout],
+            [theme-image-in-toolbox]
+          )
+          #sb2-main:not([overlay="true"]) {
+          background-color: transparent;
+          background-image: none;
+          color: inherit;
         }
       }
     }
